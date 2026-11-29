@@ -5323,3 +5323,53 @@ if (typeof ResizeObserver !== "undefined") {
 }
 
 updateMobileGameSize();
+// ====================================
+// TODO FIX: 모바일 이미지 로딩 지연 방지
+// ====================================
+
+const gameImageFiles = [
+    // 배경
+    "bg_palace.png",
+    "bg_village.png",
+    "bg_home.png",
+    "bg_castle.png",
+
+    // 용사 스프라이트
+    "hero1_sprite.png",
+    "hero2_sprite.png",
+    "hero3_sprite.png",
+    "hero4_sprite.png",
+    "hero5_sprite.png",
+    "hero6_sprite.png",
+    "hero7_sprite.png",
+    "hero8_sprite_aligned.png",
+
+    // 용사 일러스트
+    "hero1.png",
+    "hero2_normal.png",
+    "hero2_excited.png",
+    "hero3.png",
+    "hero3_pose.png",
+    "hero4.png",
+    "hero5.png",
+    "hero6.png",
+    "hero7.png",
+    "hero8.png",
+
+    // NPC 및 가구
+    "npc_sprite_aligned.png",
+    "npc_sleep.png",
+    "furniture1.png",
+    "furniture2.png",
+    "kitchen.png",
+    "table.png",
+    "chest_sprite.png"
+];
+
+const preloadedGameImages = [];
+
+gameImageFiles.forEach(file => {
+    const image = new Image();
+    image.src = "images/" + file;
+    preloadedGameImages.push(image);
+});
