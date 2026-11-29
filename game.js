@@ -5263,3 +5263,63 @@ function glitchBGM(duration = 250) {
 
     }, duration);
 }
+// ====================================
+// 모바일 화면 크기 자동 보정
+// ====================================
+
+function updateMobileGameSize() {
+
+    const gameElement = document.getElementById("game");
+
+    if (!gameElement) return;
+
+    const mobile = window.matchMedia(
+        "(pointer: coarse)"
+    ).matches;
+
+    if (!mobile) {
+        document.documentElement.style.setProperty(
+            "--game-vh", "1vh"
+        );
+        return;
+    }
+
+    const gameHeight = gameElement.clientHeight;
+
+    if (gameHeight > 0) {
+        document.documentElement.style.setProperty(
+            "--game-vh",
+            `${gameHeight / 100}px`
+        );
+    }
+}
+
+window.addEventListener("resize", updateMobileGameSize);
+
+window.addEventListener("orientationchange", () => {
+    setTimeout(updateMobileGameSize, 300);
+});
+
+document.addEventListener(
+    "fullscreenchange",
+    updateMobileGameSize
+);
+
+if (window.visualViewport) {
+    window.visualViewport.addEventListener(
+        "resize",
+        updateMobileGameSize
+    );
+}
+
+if (typeof ResizeObserver !== "undefined") {
+    const mobileGameObserver = new ResizeObserver(
+        updateMobileGameSize
+    );
+
+    mobileGameObserver.observe(
+        document.getElementById("game")
+    );
+}
+
+updateMobileGameSize();

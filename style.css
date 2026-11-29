@@ -9,7 +9,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: calc(100 * var(--game-vh));
     overflow: hidden;
     font-family: "Malgun Gothic", sans-serif;
 }
@@ -17,7 +17,7 @@ body {
 #game {
     position: relative;
     width: 100vw;
-    height: 100vh;
+    height: calc(100 * var(--game-vh));
     overflow: hidden;
     background: black;
 }
@@ -77,8 +77,8 @@ button:hover {
     left: 50%;
     top: 110%;
 
-    width: 9vh;
-    height: 11vh;
+    width: calc(9 * var(--game-vh));
+    height: calc(11 * var(--game-vh));
 
     transform: translate(-50%, -100%);
 
@@ -197,12 +197,12 @@ button:hover {
     animation: bubbleBounce 0.3s ease-out;
 }
 #hero.villageHero {
-    width: 7vh;
-    height: 8.75vh;
+    width: calc(7 * var(--game-vh));
+    height: calc(8.75 * var(--game-vh));
 }
 #hero.homeHero {
-    width: 19vh;
-    height: 23vh;
+    width: calc(19 * var(--game-vh));
+    height: calc(23 * var(--game-vh));
 }
 @keyframes heroDoubleBounce {
     0%, 50%, 100% {
@@ -233,8 +233,8 @@ button:hover {
 #bed {
     left: 14%;
     top: 65%;
-    width: 29vh;
-    height: 42vh;
+    width: calc(29 * var(--game-vh));
+    height: calc(42 * var(--game-vh));
     background-image: url("images/furniture2.png");
     background-size: 320% 115%;
     background-position: 19% 55%;
@@ -243,8 +243,8 @@ button:hover {
 #bookshelf {
     left: 27%;
     top: 43%;
-    width: 23vh;
-    height: 31vh;
+    width: calc(23 * var(--game-vh));
+    height: calc(31 * var(--game-vh));
     background-image: url("images/furniture1.png");
     background-size: 390% 145%;
     background-position: 34% 55%;
@@ -253,8 +253,8 @@ button:hover {
 #plant {
     left: 36%;
     top: 43%;
-    width: 15vh;
-    height: 18vh;
+    width: calc(15 * var(--game-vh));
+    height: calc(18 * var(--game-vh));
 
     background-image: url("images/furniture1.png");
     background-size: 480% 200%;
@@ -264,8 +264,8 @@ button:hover {
 #fridge {
     left: 68%;
     top: 45%;
-    width: 22vh;
-    height: 31vh;
+    width: calc(22 * var(--game-vh));
+    height: calc(31 * var(--game-vh));
     background-image: url("images/furniture2.png");
     background-size: 350% 118%;
     background-position: 81% 50%;
@@ -274,8 +274,8 @@ button:hover {
 #kitchen {
     left: 82%;
     top: 46%;
-    width: 57vh;
-    height: 33vh;
+    width: calc(57 * var(--game-vh));
+    height: calc(33 * var(--game-vh));
     background-image: url("images/kitchen.png");
     background-size: contain;
     background-position: center;
@@ -284,8 +284,8 @@ button:hover {
 #chair {
     left: 74%;
     top: 59%;
-    width: 14vh;
-    height: 23vh;
+    width: calc(14 * var(--game-vh));
+    height: calc(23 * var(--game-vh));
     background-image: url("images/furniture1.png");
     background-size: 580% 170%;
     background-position: 7% 65%;
@@ -294,8 +294,8 @@ button:hover {
 #table {
     left: 74%;
     top: 86%;
-    width: 60vh;
-    height: 45vh;
+    width: calc(60 * var(--game-vh));
+    height: calc(45 * var(--game-vh));
     background-image: url("images/table.png");
     background-size: contain;
     background-position: center;
@@ -304,8 +304,8 @@ button:hover {
 #petBowl {
     left: 88%;
     top: 85%;
-    width: 16vh;
-    height: 12vh;
+    width: calc(16 * var(--game-vh));
+    height: calc(12 * var(--game-vh));
 
     background-image: url("images/furniture1.png");
     background-size: 450% 296%;
@@ -315,8 +315,8 @@ button:hover {
 #chest {
     left: 15%;
     top: 87%;
-    width: 21vh;
-    height: 23vh;
+    width: calc(21 * var(--game-vh));
+    height: calc(23 * var(--game-vh));
     background-image: url("images/chest_sprite.png");
     background-size: 300% 140%;
     background-position: 18% 65%;
@@ -325,8 +325,8 @@ button:hover {
 #npc {
 left: 55%;
 top: 59%;
-height: 23vh;
-width: 17.52381vh;
+height: calc(23 * var(--game-vh));
+width: calc(17.52381 * var(--game-vh));
 background-image: url("images/npc_sprite_aligned.png");
 background-size: 300% 300%;
 background-position: 0% 0%;
@@ -343,7 +343,7 @@ background-position: 0% 0%;
     padding: 4px 12px;
     border-radius: 4px;
 
-    font-size: 2.2vh;
+    font-size: calc(2.2 * var(--game-vh));
     font-weight: bold;
     white-space: nowrap;
 
@@ -357,7 +357,7 @@ background-position: 0% 0%;
 
     50% {
         transform: translate(-50%, -100%)
-                   translateY(-1.5vh);
+                   translateY(calc(-1.5 * var(--game-vh)));
     }
 }
 .heroName {
@@ -386,7 +386,7 @@ background-position: 0% 0%;
     }
 
     50% {
-        transform: translateY(-1.5vh);
+        transform: translateY(calc(-1.5 * var(--game-vh)));
     }
 }
 #hero {
@@ -448,7 +448,7 @@ background-position: 0% 0%;
     padding: 6px 18px;
     border-radius: 4px;
 
-    font-size: 2.5vh;
+    font-size: calc(2.5 * var(--game-vh));
     font-weight: bold;
 
     animation: heroNameFloat 1.2s ease-in-out infinite;
@@ -462,7 +462,7 @@ background-position: 0% 0%;
     position: relative;
 
     color: white;
-    font-size: 4vh;
+    font-size: calc(4 * var(--game-vh));
     font-weight: bold;
     line-height: 1.5;
 
@@ -470,36 +470,36 @@ background-position: 0% 0%;
     border: 2px solid #d9bd70;
     border-radius: 10px;
 
-    padding: 3vh;
-    margin-bottom: 5vh;
+    padding: calc(3 * var(--game-vh));
+    margin-bottom: calc(5 * var(--game-vh));
     white-space: pre-line;
 }
 
 #choiceQuestion::before {
     content: "용사";
     position: absolute;
-    top: -1.8vh;
-    left: 2vh;
+    top: calc(-1.8 * var(--game-vh));
+    left: calc(2 * var(--game-vh));
 
     background: #252525;
     color: #ffdf54;
 
-    padding: 0.3vh 1.5vh;
-    font-size: 2.5vh;
+    padding: calc(0.3 * var(--game-vh)) calc(1.5 * var(--game-vh));
+    font-size: calc(2.5 * var(--game-vh));
     border-radius: 4px;
 }
 
 #choiceButtons {
     display: flex;
     flex-direction: column;
-    gap: 1.5vh;
+    gap: calc(1.5 * var(--game-vh));
 }
 
 #choiceButtons::before {
     content: "대답을 선택하세요.";
     color: #cccccc;
-    font-size: 2vh;
-    margin-bottom: 0.5vh;
+    font-size: calc(2 * var(--game-vh));
+    margin-bottom: calc(0.5 * var(--game-vh));
 }
 
 .choiceButton {
@@ -509,9 +509,9 @@ background-position: 0% 0%;
     border: 2px solid #aaaaaa;
     border-radius: 5px;
 
-    padding: 2vh;
+    padding: calc(2 * var(--game-vh));
     font-family: inherit;
-    font-size: 2.5vh;
+    font-size: calc(2.5 * var(--game-vh));
     text-align: left;
 
     cursor: pointer;
@@ -548,9 +548,9 @@ background-position: 0% 0%;
     transform: translate(-50%, -50%);
 
     color: white;
-    font-size: 5vh;
+    font-size: calc(5 * var(--game-vh));
     font-weight: bold;
-    letter-spacing: 0.5vh;
+    letter-spacing: calc(0.5 * var(--game-vh));
 
     opacity: 0;
     transition: opacity 0.6s ease;
@@ -571,8 +571,8 @@ transform-origin: center;
     border: 2px solid #333333;
     border-radius: 10px;
 
-    padding: 1vh 2vh;
-    font-size: 2.5vh;
+    padding: calc(1 * var(--game-vh)) calc(2 * var(--game-vh));
+    font-size: calc(2.5 * var(--game-vh));
     font-weight: bold;
     white-space: nowrap;
 
@@ -618,17 +618,17 @@ transform-origin: center;
     }
 
     15% {
-        translate: 0 -2vh;
+        translate: 0 calc(-2 * var(--game-vh));
         scale: 0.90 1.12;
     }
 
     45% {
-        translate: 0 -7vh;
+        translate: 0 calc(-7 * var(--game-vh));
         scale: 1 1;
     }
 
     75% {
-        translate: 0 -3vh;
+        translate: 0 calc(-3 * var(--game-vh));
         scale: 0.95 1.05;
     }
 }
@@ -649,7 +649,7 @@ transform-origin: center;
     }
 
     50% {
-        transform: translateY(-2vh);
+        transform: translateY(calc(-2 * var(--game-vh)));
     }
 }
 
@@ -686,7 +686,7 @@ transform-origin: center;
 #debugMenu {
     position: absolute;
     right: 2vw;
-    bottom: 2vh;
+    bottom: calc(2 * var(--game-vh));
     z-index: 999;
     width: 230px;
     padding: 15px;
@@ -726,13 +726,13 @@ transform-origin: center;
 /* 도전과제 달성 팝업 */
 .achievementPopup {
     position: absolute;
-    top: 4vh;
+    top: calc(4 * var(--game-vh));
     right: 3vw;
     z-index: 200;
     display: flex;
     align-items: center;
     gap: 1vw;
-    padding: 1.5vh 1.5vw;
+    padding: calc(1.5 * var(--game-vh)) 1.5vw;
     min-width: 22vw;
     background: rgba(15, 15, 15, 0.95);
     border: 2px solid #d4af37;
@@ -743,17 +743,17 @@ transform-origin: center;
 }
 
 .achievementIcon {
-    font-size: 4vh;
+    font-size: calc(4 * var(--game-vh));
 }
 
 .achievementTitle {
     color: #ffdf70;
-    font-size: 1.8vh;
-    margin-bottom: 0.5vh;
+    font-size: calc(1.8 * var(--game-vh));
+    margin-bottom: calc(0.5 * var(--game-vh));
 }
 
 .achievementName {
-    font-size: 2.5vh;
+    font-size: calc(2.5 * var(--game-vh));
     font-weight: bold;
 }
 
@@ -769,9 +769,9 @@ transform-origin: center;
     }
 }
 .achievementDescription {
-    font-size: 1.8vh;
+    font-size: calc(1.8 * var(--game-vh));
     color: #cccccc;
-    margin-top: 0.8vh;
+    margin-top: calc(0.8 * var(--game-vh));
 }
 /* 5일차 인벤토리 경고창 */
 .inventoryWarning {
@@ -783,7 +783,7 @@ transform-origin: center;
     border: 2px solid #ff4444;
     color: #ff7777;
     padding: 8px 12px;
-    font-size: 1.8vh;
+    font-size: calc(1.8 * var(--game-vh));
     font-weight: bold;
     text-align: center;
     white-space: nowrap;
@@ -803,7 +803,7 @@ transform-origin: center;
 
 .droppedLoot {
     position: absolute;
-    font-size: 4vh;
+    font-size: calc(4 * var(--game-vh));
     text-align: center;
     filter: drop-shadow(2px 3px 2px #0006);
 }
@@ -813,7 +813,7 @@ transform-origin: center;
     color: white;
     padding: 3px 6px;
     border-radius: 3px;
-    font-size: 1.4vh;
+    font-size: calc(1.4 * var(--game-vh));
     white-space: nowrap;
 }
 @keyframes inventoryWarningPulse {
@@ -919,10 +919,10 @@ transform-origin: center;
 
 #speedrunTimer {
     position: absolute;
-    top: 2vh;
-    right: 2vh;
-    width: 29vh;
-    padding: 1.5vh;
+    top: calc(2 * var(--game-vh));
+    right: calc(2 * var(--game-vh));
+    width: calc(29 * var(--game-vh));
+    padding: calc(1.5 * var(--game-vh));
 
     background: rgba(15, 15, 15, 0.94);
     border: 2px solid #777;
@@ -930,7 +930,7 @@ transform-origin: center;
 
     color: white;
     font-family: monospace;
-    font-size: 1.8vh;
+    font-size: calc(1.8 * var(--game-vh));
 
     z-index: 999;
     pointer-events: none;
@@ -938,20 +938,20 @@ transform-origin: center;
 
 .speedrunTitle {
     font-weight: bold;
-    font-size: 2vh;
+    font-size: calc(2 * var(--game-vh));
 }
 
 #speedrunClock {
-    font-size: 3.8vh;
+    font-size: calc(3.8 * var(--game-vh));
     font-weight: bold;
-    margin: 1vh 0;
+    margin: calc(1 * var(--game-vh)) 0;
     font-variant-numeric: tabular-nums;
 }
 
 .speedrunSplit {
     display: flex;
     justify-content: space-between;
-    padding: 0.8vh 0.5vh;
+    padding: calc(0.8 * var(--game-vh)) calc(0.5 * var(--game-vh));
     border-top: 1px solid #555;
 }
 
@@ -968,7 +968,7 @@ transform-origin: center;
     text-align: center;
     font-weight: bold;
     line-height: 1.6;
-    margin-top: 1vh;
+    margin-top: calc(1 * var(--game-vh));
 }
 
 /* 6일차 일러스트 즉시 등장 */
@@ -1013,7 +1013,7 @@ transform-origin: center;
 .speedrunPickup {
     position: absolute;
     color: #ffdf54;
-    font-size: 3vh;
+    font-size: calc(3 * var(--game-vh));
     font-weight: bold;
     text-shadow: 2px 2px #222;
     pointer-events: none;
@@ -1028,7 +1028,7 @@ transform-origin: center;
     }
 
     to {
-        translate: -50% -6vh;
+        translate: -50% calc(-6 * var(--game-vh));
         opacity: 0;
     }
 }
@@ -1039,7 +1039,7 @@ transform-origin: center;
     }
 
     45% {
-        translate: 0 -2.5vh;
+        translate: 0 calc(-2.5 * var(--game-vh));
     }
 }
 
@@ -1154,7 +1154,7 @@ mask-repeat: no-repeat;
     aspect-ratio: 1;
 
     border-radius: 50%;
-    box-shadow: -0.5vh 0.3vh 0 #fff2c9;
+    box-shadow: calc(-0.5 * var(--game-vh)) calc(0.3 * var(--game-vh)) 0 #fff2c9;
 
     opacity: 0;
     transition: opacity 2s linear;
@@ -1163,8 +1163,8 @@ mask-repeat: no-repeat;
 /* 별 */
 .day7Star {
     position: absolute;
-    width: 0.3vh;
-    height: 0.3vh;
+    width: calc(0.3 * var(--game-vh));
+    height: calc(0.3 * var(--game-vh));
     background: #e5edff;
 }
 /* 8일차 고인물 무지개 닉네임 */
@@ -1206,7 +1206,7 @@ mask-repeat: no-repeat;
 .veteranName::after {
     content: "✦";
     color: #fff3a0;
-    margin: 0 0.5vh;
+    margin: 0 calc(0.5 * var(--game-vh));
     animation: veteranSpark 0.4s alternate infinite;
 }
 
@@ -1234,18 +1234,18 @@ mask-repeat: no-repeat;
 /* 고인물 전용 프로필 */
 #veteranProfile {
     position: absolute;
-    top: 2vh;
+    top: calc(2 * var(--game-vh));
     left: 2vw;
 
-    width: 23vh;
-    padding: 1.5vh;
+    width: calc(23 * var(--game-vh));
+    padding: calc(1.5 * var(--game-vh));
 
     background: rgba(15, 12, 20, 0.95);
     border: 2px solid #d4af37;
     border-radius: 5px;
 
     color: white;
-    font-size: 1.7vh;
+    font-size: calc(1.7 * var(--game-vh));
 
     z-index: 55;
     pointer-events: none;
@@ -1255,21 +1255,21 @@ mask-repeat: no-repeat;
 
 .veteranLevel {
     color: #ffdf70;
-    font-size: 3.5vh;
+    font-size: calc(3.5 * var(--game-vh));
     font-weight: bold;
     text-align: center;
 }
 
 .veteranStat {
-    padding: 1vh 0;
+    padding: calc(1 * var(--game-vh)) 0;
     border-top: 1px solid #66542c;
 }
 
 .veteranStatValue {
     color: #ffdf70;
-    font-size: 2.5vh;
+    font-size: calc(2.5 * var(--game-vh));
     font-weight: bold;
-    margin-top: 0.5vh;
+    margin-top: calc(0.5 * var(--game-vh));
 }
 
 
@@ -1350,7 +1350,7 @@ mask-repeat: no-repeat;
 }
 /* 엔딩 테스트용 디버그 메뉴 */
 #debugMenu {
-    max-height: 85vh;
+    max-height: calc(85 * var(--game-vh));
     overflow-y: auto;
 }
 
@@ -1393,14 +1393,14 @@ mask-repeat: no-repeat;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 1vh;
+    gap: calc(1 * var(--game-vh));
     z-index: 5;
     pointer-events: none;
 }
 
 .castleHero {
-    width: 19vh;
-    height: 23vh;
+    width: calc(19 * var(--game-vh));
+    height: calc(23 * var(--game-vh));
     flex-shrink: 1;
 
     background-repeat: no-repeat;
@@ -1418,7 +1418,7 @@ mask-repeat: no-repeat;
 @keyframes castleHeroAppear {
     from {
         opacity: 0;
-        transform: translateY(3vh);
+        transform: translateY(calc(3 * var(--game-vh)));
     }
 
     to {
@@ -1467,8 +1467,8 @@ mask-repeat: no-repeat;
     position: absolute;
     left: 7.2%;
     top: 25%;
-    width: 26vh;
-    height: 22vh;
+    width: calc(26 * var(--game-vh));
+    height: calc(22 * var(--game-vh));
 
     background: url("images/npc_sleep.png")
                 center / contain no-repeat;
@@ -1484,7 +1484,7 @@ mask-repeat: no-repeat;
     left: 65%;
     top: 0;
     color: white;
-    font-size: 3vh;
+    font-size: calc(3 * var(--game-vh));
     font-weight: bold;
     text-shadow: 2px 2px #333;
     animation: sleepFloat 2.4s linear infinite;
@@ -1511,7 +1511,7 @@ mask-repeat: no-repeat;
 
     100% {
         opacity: 0;
-        transform: translate(5vh, -9vh) scale(1.3);
+        transform: translate(calc(5 * var(--game-vh)), calc(-9 * var(--game-vh))) scale(1.3);
     }
 }
 
@@ -1527,29 +1527,29 @@ mask-repeat: no-repeat;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 3vh;
+    gap: calc(3 * var(--game-vh));
 
     animation: choiceFadeIn 2s ease;
 }
 
 .endingMainTitle {
     color: #ffdf8a;
-    font-size: 7vh;
+    font-size: calc(7 * var(--game-vh));
     font-weight: bold;
-    letter-spacing: 0.5vh;
+    letter-spacing: calc(0.5 * var(--game-vh));
 }
 
 .endingSubtitle {
-    font-size: 4vh;
+    font-size: calc(4 * var(--game-vh));
 }
 
 .endingScore {
     color: #aaa;
-    font-size: 2.5vh;
+    font-size: calc(2.5 * var(--game-vh));
 }
 /* 고인물 원본 비율 유지 */
 #hero[style*="hero8_sprite_aligned.png"] {
-    width: 17.52vh;
+    width: calc(17.52 * var(--game-vh));
 }
 /* ====================================
    배드엔딩 - 마왕 침공
@@ -1566,7 +1566,7 @@ mask-repeat: no-repeat;
 
     background: rgba(150, 0, 0, 0.35);
     color: #ff3333;
-    font-size: 5vh;
+    font-size: calc(5 * var(--game-vh));
     font-weight: bold;
     text-shadow: 3px 3px 0 black;
 
@@ -1600,8 +1600,8 @@ mask-repeat: no-repeat;
     left: 50%;
     top: 77%;
 
-    width: 17.52381vh;
-    height: 23vh;
+    width: calc(17.52381 * var(--game-vh));
+    height: calc(23 * var(--game-vh));
 
     transform: translate(-50%, -100%);
 
@@ -1632,8 +1632,8 @@ mask-repeat: no-repeat;
 }
 
 #jobChangePopup {
-    width: 48vh;
-    padding: 3vh;
+    width: calc(48 * var(--game-vh));
+    padding: calc(3 * var(--game-vh));
 
     background: linear-gradient(
         135deg,
@@ -1670,36 +1670,36 @@ mask-repeat: no-repeat;
 
 .jobChangeHeader {
     color: #d4af62;
-    font-size: 2vh;
-    letter-spacing: 0.4vh;
-    margin-bottom: 2vh;
+    font-size: calc(2 * var(--game-vh));
+    letter-spacing: calc(0.4 * var(--game-vh));
+    margin-bottom: calc(2 * var(--game-vh));
 }
 
 .jobChangeTitle {
     color: #ffdf8a;
-    font-size: 3.5vh;
+    font-size: calc(3.5 * var(--game-vh));
     font-weight: bold;
-    margin-bottom: 1vh;
+    margin-bottom: calc(1 * var(--game-vh));
 }
 
 .jobChangeSubtitle {
     color: #aaa;
-    font-size: 1.8vh;
-    margin-bottom: 2vh;
+    font-size: calc(1.8 * var(--game-vh));
+    margin-bottom: calc(2 * var(--game-vh));
 }
 
 .jobChangeInfo {
     border-top: 1px solid #79613b;
     border-bottom: 1px solid #79613b;
-    padding: 1vh 0;
-    margin-bottom: 2vh;
+    padding: calc(1 * var(--game-vh)) 0;
+    margin-bottom: calc(2 * var(--game-vh));
 }
 
 .jobChangeRow {
     display: flex;
     justify-content: space-between;
-    padding: 0.8vh 0;
-    font-size: 2vh;
+    padding: calc(0.8 * var(--game-vh)) 0;
+    font-size: calc(2 * var(--game-vh));
 }
 
 .jobPermanent {
@@ -1711,9 +1711,9 @@ mask-repeat: no-repeat;
 #jobReject {
     display: block;
     width: 100%;
-    padding: 1.2vh;
-    margin-top: 1vh;
-    font-size: 2vh;
+    padding: calc(1.2 * var(--game-vh));
+    margin-top: calc(1 * var(--game-vh));
+    font-size: calc(2 * var(--game-vh));
     font-weight: bold;
 }
 
@@ -1747,7 +1747,7 @@ mask-repeat: no-repeat;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 2vh;
+    gap: calc(2 * var(--game-vh));
 
     background: rgba(20, 0, 0, 0.85);
     color: #ff4141;
@@ -1757,15 +1757,15 @@ mask-repeat: no-repeat;
 }
 
 .invasionHeader {
-    font-size: 3.2vh;
+    font-size: calc(3.2 * var(--game-vh));
     font-weight: bold;
-    letter-spacing: 0.5vh;
+    letter-spacing: calc(0.5 * var(--game-vh));
 }
 
 .invasionMain {
-    font-size: 5vh;
+    font-size: calc(5 * var(--game-vh));
     font-weight: 900;
-    padding: 2.5vh 4vw;
+    padding: calc(2.5 * var(--game-vh)) 4vw;
     border-top: 2px solid #a42c2c;
     border-bottom: 2px solid #a42c2c;
     text-shadow: 0 0 18px #ff303066;
@@ -1774,16 +1774,16 @@ mask-repeat: no-repeat;
 }
 
 .invasionSub {
-    font-size: 2.6vh;
+    font-size: calc(2.6 * var(--game-vh));
     color: #e69a9a;
 
     animation: invasionReveal 0.3s 1.2s both;
 }
 
 .invasionFooter {
-    margin-top: 2vh;
-    font-size: 1.7vh;
-    letter-spacing: 0.25vh;
+    margin-top: calc(2 * var(--game-vh));
+    font-size: calc(1.7 * var(--game-vh));
+    letter-spacing: calc(0.25 * var(--game-vh));
     color: #b96969;
 
     animation: invasionReveal 0.3s 1.4s both;
@@ -1897,36 +1897,36 @@ mask-repeat: no-repeat;
 
     /* 타이틀 */
     #titleScreen h1 {
-        font-size: 14vh;
-        letter-spacing: 1.5vh;
-        margin-bottom: 7vh;
+        font-size: calc(14 * var(--game-vh));
+        letter-spacing: calc(1.5 * var(--game-vh));
+        margin-bottom: calc(7 * var(--game-vh));
     }
 
     #startButton {
-        font-size: 4vh;
-        padding: 2vh 7vh;
+        font-size: calc(4 * var(--game-vh));
+        padding: calc(2 * var(--game-vh)) calc(7 * var(--game-vh));
     }
 
     /* 대사창 */
     #dialogueBox {
-        padding: 2vh 4vh;
+        padding: calc(2 * var(--game-vh)) calc(4 * var(--game-vh));
         border-width: 3px;
     }
 
     #speakerName {
-        font-size: 3.5vh;
-        margin-bottom: 1vh;
+        font-size: calc(3.5 * var(--game-vh));
+        margin-bottom: calc(1 * var(--game-vh));
     }
 
     #dialogueText {
-        font-size: 3.5vh;
+        font-size: calc(3.5 * var(--game-vh));
         line-height: 1.5;
     }
 
     #nextIndicator {
-        right: 2vh;
-        bottom: 1vh;
-        font-size: 2.5vh;
+        right: calc(2 * var(--game-vh));
+        bottom: calc(1 * var(--game-vh));
+        font-size: calc(2.5 * var(--game-vh));
     }
 
     /* 선택지 화면 */
@@ -1938,20 +1938,20 @@ mask-repeat: no-repeat;
     }
 
     #choiceQuestion {
-        font-size: 3.5vh;
-        padding: 2vh;
-        margin-top: 2vh;
-        margin-bottom: 2vh;
+        font-size: calc(3.5 * var(--game-vh));
+        padding: calc(2 * var(--game-vh));
+        margin-top: calc(2 * var(--game-vh));
+        margin-bottom: calc(2 * var(--game-vh));
     }
 
     #choiceButtons {
-        gap: 1vh;
+        gap: calc(1 * var(--game-vh));
     }
 
     .choiceButton {
-        font-size: 3vh;
-        padding: 1.5vh 2vh;
-        min-height: 9vh;
+        font-size: calc(3 * var(--game-vh));
+        padding: calc(1.5 * var(--game-vh)) calc(2 * var(--game-vh));
+        min-height: calc(9 * var(--game-vh));
     }
 
     /* 터치 후 호버 상태가 남는 현상 방지 */
@@ -2033,21 +2033,21 @@ mask-repeat: no-repeat;
 
 .introWelcome {
     color: #d9bd70;
-    font-size: 2vh;
-    letter-spacing: 0.8vh;
-    margin-bottom: 2vh;
+    font-size: calc(2 * var(--game-vh));
+    letter-spacing: calc(0.8 * var(--game-vh));
+    margin-bottom: calc(2 * var(--game-vh));
 }
 
 .introTitle {
-    font-size: 13vh;
+    font-size: calc(13 * var(--game-vh));
     font-weight: bold;
-    letter-spacing: 1.5vh;
+    letter-spacing: calc(1.5 * var(--game-vh));
     text-shadow: 4px 4px 0 black;
 }
 
 .introPrompt {
-    font-size: 3vh;
-    margin-top: 6vh;
+    font-size: calc(3 * var(--game-vh));
+    margin-top: calc(6 * var(--game-vh));
     animation: introBlink 1.8s ease-in-out infinite;
 }
 
@@ -2055,7 +2055,7 @@ mask-repeat: no-repeat;
     position: absolute;
     bottom: 5%;
 
-    font-size: 2vh;
+    font-size: calc(2 * var(--game-vh));
     color: #bbbbbb;
 }
 
@@ -2080,4 +2080,54 @@ mask-repeat: no-repeat;
 #game:has(#introScreen:not(.introFadeOut))
 #startButton {
     visibility: hidden;
+}
+/* ====================================
+   모바일 브라우저 화면 크기 최적화
+==================================== */
+
+:root {
+    --game-vh: 1vh;
+}
+
+@media (pointer: coarse) {
+
+    body {
+        height: 100dvh;
+        width: 100%;
+        padding: env(safe-area-inset-top)
+                 env(safe-area-inset-right)
+                 env(safe-area-inset-bottom)
+                 env(safe-area-inset-left);
+        overflow: hidden;
+    }
+
+    #browserNotice {
+        overflow-y: auto;
+    }
+
+    #browserNotice h1 {
+        font-size: 32px;
+        letter-spacing: 4px;
+        margin: 0;
+    }
+
+    #browserNotice p {
+        margin: 0;
+    }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+
+    #game {
+        width: min(100%, 177.7778dvh);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        max-height: 100%;
+        flex-shrink: 0;
+    }
+
+    #choicePanel {
+        max-height: 96%;
+        overflow-y: auto;
+    }
 }

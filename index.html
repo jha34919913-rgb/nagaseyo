@@ -4,7 +4,10 @@
 <head>
     <link rel="icon" href="data:,">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
     <title>나가세요</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -86,7 +89,101 @@
     <p>휴대폰을 가로로 돌려주세요.</p>
     <small>가로 화면에 최적화된 게임입니다.</small>
 </div>
+<div id="browserNotice" style="
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #111;
+    color: white;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    gap: 15px;
+">
+    <h1>나가세요</h1>
+
+    <p>더 넓은 화면에서 게임을 즐겨보세요!</p>
+
+    <button id="openExternalButton" style="
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    ">
+        외부 브라우저로 실행하기
+    </button>
+
+    <small>
+        실행되지 않는다면 카카오톡 메뉴에서<br>
+        다른 브라우저로 열기를 선택해주세요.
+    </small>
+
+    <button id="continueBrowserButton" style="
+        background: none;
+        border: none;
+        color: #aaa;
+        padding: 10px;
+        cursor: pointer;
+    ">
+        그냥 여기서 플레이하기
+    </button>
+</div>
 
     <script src="game.js"></script>
+    <script>
+    const mobileUA = navigator.userAgent;
+
+    const isMobileDevice =
+        /Android|iPhone|iPad|iPod/i.test(mobileUA);
+
+    const isKakaoBrowser =
+        /KAKAOTALK/i.test(mobileUA);
+
+    const browserNotice =
+        document.getElementById("browserNotice");
+
+    // 카카오톡 브라우저 접속 감지
+    if (isMobileDevice && isKakaoBrowser) {
+        browserNotice.style.display = "flex";
+    }
+
+    // 외부 브라우저 실행 요청
+    document.getElementById("openExternalButton")
+        .addEventListener("click", function () {
+            location.href =
+                "kakaotalk://web/openExternal?url=" +
+                encodeURIComponent(location.href);
+        });
+
+    // 카카오톡에서 그대로 플레이
+    document.getElementById("continueBrowserButton")
+        .addEventListener("click", function () {
+            browserNotice.style.display = "none";
+        });
+
+    // 모바일 첫 터치 시 전체 화면 전환
+    document.getElementById("introScreen")
+        .addEventListener("click", function () {
+
+            if (!isMobileDevice || isKakaoBrowser) {
+                return;
+            }
+
+            const root = document.documentElement;
+
+            if (root.requestFullscreen &&
+                !document.fullscreenElement) {
+
+                root.requestFullscreen().catch(function () {
+                    // 전체 화면 미지원 시 기존 화면 유지
+                });
+            }
+        }, { capture: true, once: true });
+</script>
 </body>
 </html>
