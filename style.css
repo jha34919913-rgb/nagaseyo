@@ -30,7 +30,7 @@ body {
             rgba(0, 0, 0, 0.45),
             rgba(0, 0, 0, 0.65)
         ),
-        url("images/bg_village.png") center / cover;
+        url("images/bg_village.webp") center / cover;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -65,7 +65,7 @@ button:hover {
 }
 
 #map {
-    background: url("images/bg_palace.png")
+    background: url("images/bg_palace.webp")
                 center / 100% 100% no-repeat;
 }
 
@@ -82,7 +82,7 @@ button:hover {
 
     transform: translate(-50%, -100%);
 
-    background-image: url("images/hero1_sprite.png");
+    background-image: url("images/hero1_sprite.webp");
     background-repeat: no-repeat;
     background-size: 512% 270%;
     background-position: 25.7% 100%;
@@ -235,7 +235,7 @@ button:hover {
     top: 65%;
     width: calc(29 * var(--game-vh));
     height: calc(42 * var(--game-vh));
-    background-image: url("images/furniture2.png");
+    background-image: url("images/furniture2.webp");
     background-size: 320% 115%;
     background-position: 19% 55%;
 }
@@ -245,7 +245,7 @@ button:hover {
     top: 43%;
     width: calc(23 * var(--game-vh));
     height: calc(31 * var(--game-vh));
-    background-image: url("images/furniture1.png");
+    background-image: url("images/furniture1.webp");
     background-size: 390% 145%;
     background-position: 34% 55%;
 }
@@ -256,7 +256,7 @@ button:hover {
     width: calc(15 * var(--game-vh));
     height: calc(18 * var(--game-vh));
 
-    background-image: url("images/furniture1.png");
+    background-image: url("images/furniture1.webp");
     background-size: 480% 200%;
     background-position: 66.5% 66%;
 }
@@ -266,7 +266,7 @@ button:hover {
     top: 45%;
     width: calc(22 * var(--game-vh));
     height: calc(31 * var(--game-vh));
-    background-image: url("images/furniture2.png");
+    background-image: url("images/furniture2.webp");
     background-size: 350% 118%;
     background-position: 81% 50%;
 }
@@ -276,7 +276,7 @@ button:hover {
     top: 46%;
     width: calc(57 * var(--game-vh));
     height: calc(33 * var(--game-vh));
-    background-image: url("images/kitchen.png");
+    background-image: url("images/kitchen.webp");
     background-size: contain;
     background-position: center;
 }
@@ -286,7 +286,7 @@ button:hover {
     top: 59%;
     width: calc(14 * var(--game-vh));
     height: calc(23 * var(--game-vh));
-    background-image: url("images/furniture1.png");
+    background-image: url("images/furniture1.webp");
     background-size: 580% 170%;
     background-position: 7% 65%;
 }
@@ -296,7 +296,7 @@ button:hover {
     top: 86%;
     width: calc(60 * var(--game-vh));
     height: calc(45 * var(--game-vh));
-    background-image: url("images/table.png");
+    background-image: url("images/table.webp");
     background-size: contain;
     background-position: center;
 }
@@ -307,7 +307,7 @@ button:hover {
     width: calc(16 * var(--game-vh));
     height: calc(12 * var(--game-vh));
 
-    background-image: url("images/furniture1.png");
+    background-image: url("images/furniture1.webp");
     background-size: 450% 296%;
     background-position: 96% 81%;
 }
@@ -317,7 +317,7 @@ button:hover {
     top: 87%;
     width: calc(21 * var(--game-vh));
     height: calc(23 * var(--game-vh));
-    background-image: url("images/chest_sprite.png");
+    background-image: url("images/chest_sprite.webp");
     background-size: 300% 140%;
     background-position: 18% 65%;
 }
@@ -327,7 +327,7 @@ left: 55%;
 top: 59%;
 height: calc(23 * var(--game-vh));
 width: calc(17.52381 * var(--game-vh));
-background-image: url("images/npc_sprite_aligned.png");
+background-image: url("images/npc_sprite_aligned.webp");
 background-size: 300% 300%;
 background-position: 0% 0%;
 }
@@ -904,12 +904,12 @@ transform-origin: center;
     }
 }
 
-#hero[style*="hero5_sprite.png"].heavyLeanLeft {
+#hero[style*="hero5_sprite.webp"].heavyLeanLeft {
     animation: heavyLeanLeft 0.85s ease-in-out;
     transform-origin: center bottom;
 }
 
-#hero[style*="hero5_sprite.png"].heavyLeanRight {
+#hero[style*="hero5_sprite.webp"].heavyLeanRight {
     animation: heavyLeanRight 0.85s ease-in-out;
     transform-origin: center bottom;
 }
@@ -1458,7 +1458,7 @@ mask-repeat: no-repeat;
     color: #efc47a;
 }
 /* 마왕성 고인물 실루엣 크기 확대 */
-.castleHero[style*="hero8_sprite.png"] {
+.castleHero[style*="hero8_sprite.webp"] {
     scale: 1.25;
     transform-origin: center bottom;
 }
@@ -1470,7 +1470,7 @@ mask-repeat: no-repeat;
     width: calc(26 * var(--game-vh));
     height: calc(22 * var(--game-vh));
 
-    background: url("images/npc_sleep.png")
+    background: url("images/npc_sleep.webp")
                 center / contain no-repeat;
 
     image-rendering: pixelated;
@@ -1548,7 +1548,7 @@ mask-repeat: no-repeat;
     font-size: calc(2.5 * var(--game-vh));
 }
 /* 고인물 원본 비율 유지 */
-#hero[style*="hero8_sprite_aligned.png"] {
+#hero[style*="hero8_sprite_aligned.webp"] {
     width: calc(17.52 * var(--game-vh));
 }
 /* ====================================
@@ -1605,7 +1605,7 @@ mask-repeat: no-repeat;
 
     transform: translate(-50%, -100%);
 
-    background-image: url("images/npc_sprite_aligned.png");
+    background-image: url("images/npc_sprite_aligned.webp");
     background-size: 300% 300%;
     background-position: 0% 100%;
     background-repeat: no-repeat;
@@ -2130,4 +2130,30 @@ mask-repeat: no-repeat;
         max-height: 96%;
         overflow-y: auto;
     }
+}
+/* TODO FIX: 게임 리소스 로딩 화면 */
+
+#loadingArea {
+    width: 40%;
+    margin: 20px auto;
+}
+
+#loadingTrack {
+    width: 100%;
+    height: 6px;
+    background: #ffffff25;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#loadingBar {
+    width: 0%;
+    height: 100%;
+    background: #d9bd70;
+    transition: width 0.2s;
+    border-radius: 10px;
+}
+
+#loadingText {
+    text-align: center;
 }

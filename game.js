@@ -72,7 +72,7 @@ function walkToKing() {
 
     const isVeteran =
     hero.style.backgroundImage.includes(
-        "hero8_sprite_aligned.png"
+        "hero8_sprite_aligned.webp"
     );
 
 const frames = isVeteran
@@ -163,7 +163,7 @@ function goToVillage() {
 
     setTimeout(() => {
         map.style.backgroundImage =
-            'url("images/bg_village.png")';
+            'url("images/bg_village.webp")';
             // BGM: 스타트 마을
 playBGM("village", 0.2);
         hero.classList.add("villageHero");
@@ -264,9 +264,9 @@ function showChoices(heroNumber, question, correctAnswer, reactions = []) {
     document.getElementById("choiceHeroImage");
 
 if (heroNumber === 2) {
-    choiceImage.src = "images/hero2_normal.png";
+    choiceImage.src = "images/hero2_normal.webp";
 } else {
-    choiceImage.src = `images/hero${heroNumber}.png`;
+    choiceImage.src = `images/hero${heroNumber}.webp`;
 }
 
         document.getElementById("choiceQuestion")
@@ -325,7 +325,7 @@ if (heroNumber === 3) {
                if (heroNumber === 2) {
 
     if (!isCorrect) {
-    choiceImage.src = "images/hero2_excited.png";
+    choiceImage.src = "images/hero2_excited.webp";
 }
 
     document.getElementById("choicePanel")
@@ -568,10 +568,10 @@ function moveHero(targetX, targetY, direction, duration) {
     return new Promise(resolve => {
         const isVeteran =
     hero.style.backgroundImage.includes(
-        "hero8_sprite_aligned.png"
+        "hero8_sprite_aligned.webp"
     );
         let frame = 0;
-if (hero.style.backgroundImage.includes("hero7_sprite.png")) {
+if (hero.style.backgroundImage.includes("hero7_sprite.webp")) {
     hero.classList.add("day7Walking");
 }
         const frames = isVeteran
@@ -582,7 +582,7 @@ if (hero.style.backgroundImage.includes("hero7_sprite.png")) {
 
 hero.style.backgroundSize = "512% 270%";
 // 5일차 용사 뒷모습 잘림 보정
-if (hero.style.backgroundImage.includes("hero5_sprite.png")) {
+if (hero.style.backgroundImage.includes("hero5_sprite.webp")) {
     hero.style.backgroundSize = "512% 255%";
 }
 
@@ -659,7 +659,7 @@ function enterHome(startDay = 1) {
 
     setTimeout(() => {
         map.style.backgroundImage =
-            'url("images/bg_home.png")';
+            'url("images/bg_home.webp")';
             // BGM: NPC 집
 playBGM("home", 0.15);
 document.getElementById("homeObjects")
@@ -823,7 +823,7 @@ playSFX("slam.mp3", 0.65);
 // 두 번째 용사 설정
 setHeroNickname(2);
 
-hero.style.backgroundImage = 'url("images/hero2_sprite.png")';
+hero.style.backgroundImage = 'url("images/hero2_sprite.webp")';
 hero.style.transition = "none";
 hero.style.left = "50%";
 hero.style.top = "110%";
@@ -989,7 +989,7 @@ async function day3() {
     setHeroNickname(3);
 
     hero.style.backgroundImage =
-        'url("images/hero3_sprite.png")';
+        'url("images/hero3_sprite.webp")';
 
     hero.style.transition = "none";
     hero.style.left = "50%";
@@ -1178,15 +1178,15 @@ function startPortraitJump(image) {
 
     let jumping = true;
 
-    image.src = "images/hero3.png";
+    image.src = "images/hero3.webp";
 
     portraitJumpTimer = setInterval(() => {
 
         jumping = !jumping;
 
         image.src = jumping
-            ? "images/hero3.png"
-            : "images/hero3_pose.png";
+            ? "images/hero3.webp"
+            : "images/hero3_pose.webp";
 
     }, 225);
 }
@@ -1387,7 +1387,7 @@ await npcSpeak("(아무것도 안 하는 건 자신 있거든.)");
 
     setHeroNickname(4);
 
-    hero.style.backgroundImage = 'url("images/hero4_sprite.png")';
+    hero.style.backgroundImage = 'url("images/hero4_sprite.webp")';
     hero.style.transition = "none";
     hero.style.left = "50%";
     hero.style.top = "110%";
@@ -1946,7 +1946,7 @@ async function day5() {
 
     setHeroNickname(5);
 
-    hero.style.backgroundImage = 'url("images/hero5_sprite.png")';
+    hero.style.backgroundImage = 'url("images/hero5_sprite.webp")';
     hero.style.transition = "none";
     hero.style.left = "50%";
     hero.style.top = "110%";
@@ -2314,7 +2314,7 @@ async function showSpeedrunChoices() {
         .textContent = heroNicknames[5];
 
     // TODO IMAGE: 스피드러너 출발 준비 자세
-    choiceImage.src = "images/hero6.png";
+    choiceImage.src = "images/hero6.webp";
 
     // 대사를 한꺼번에 표시
     document.getElementById("choiceQuestion")
@@ -2509,7 +2509,7 @@ if (!successfulHeroes.includes(5)) {
 
     // TODO IMAGE: 스피드러너 이동 스프라이트
     hero.style.backgroundImage =
-        'url("images/hero6_sprite.png")';
+        'url("images/hero6_sprite.webp")';
 
     hero.style.transition = "none";
     hero.style.left = "50%";
@@ -2529,7 +2529,18 @@ if (!successfulHeroes.includes(5)) {
     startSpeedrunTimer();
 
     // 문에서 NPC 앞으로 순식간에 이동
-    await speedrunDash(48, 65, "up", 110);
+    // TODO FIX: 모바일 스피드러너 등장 보정
+    await new Promise(resolve => {
+        requestAnimationFrame(() => {
+            requestAnimationFrame(resolve);
+        });
+    });
+
+    await speedrunDash(
+        48, 65, "up",
+        window.matchMedia("(pointer: coarse)").matches
+            ? 220 : 110
+    );
 
     map.classList.remove("heavyStepShake");
     void map.offsetWidth;
@@ -2797,7 +2808,7 @@ hero.classList.remove(
 
     // TODO IMAGE: 7일차 용사 스프라이트
     hero.style.backgroundImage =
-        'url("images/hero7_sprite.png")';
+        'url("images/hero7_sprite.webp")';
 
     hero.style.transition = "none";
     hero.style.left = "50%";
@@ -3220,7 +3231,7 @@ async function day8() {
 
     // TODO IMAGE: 고인물 스프라이트
     hero.style.backgroundImage =
-        'url("images/hero8_sprite_aligned.png")'
+        'url("images/hero8_sprite_aligned.webp")'
 
     hero.style.transition = "none";
 
@@ -3457,7 +3468,7 @@ function createCastleHeroes() {
         silhouette.className = "castleHero";
 
         silhouette.style.backgroundImage =
-            `url("images/hero${number}_sprite.png")`;
+            `url("images/hero${number}_sprite.webp")`;
 
         // 5일차 용사 뒷모습 잘림 보정
         if (number === 5) {
@@ -3505,7 +3516,7 @@ async function startDemonCastle() {
 
     // 마왕성 배경
     map.style.backgroundImage =
-        'url("images/bg_castle.png")';
+        'url("images/bg_castle.webp")';
 // BGM: 마왕성
 playBGM("castle", 0.2);
 
@@ -3670,7 +3681,7 @@ const nextDayText =
     document.getElementById("castleHeroLine")?.remove();
 
     map.style.backgroundImage =
-        'url("images/bg_home.png")';
+        'url("images/bg_home.webp")';
 
     document.getElementById("homeObjects")
         .classList.remove("hidden");
@@ -3963,7 +3974,7 @@ setTimeout(playDemonFootstep, 3000);
 
     // 마왕성 배경 재사용
     map.style.backgroundImage =
-        'url("images/bg_castle.png")';
+        'url("images/bg_castle.webp")';
 
     // 마왕성에 NPC 등장
     document.getElementById("castleNpc")?.remove();
@@ -4548,12 +4559,17 @@ const bgmFiles = {
     village: "village.mp3",
     home: "home.mp3",
     castle: "castle.mp3",
-    happy: "happy.ogg",
+    happy: "happy.mp3",
     bad: "bad.mp3"
 };
 
 let currentBGM = null;
 let currentBGMName = "";
+
+// TODO FIX: 전체 BGM 음량 조절
+const BGM_MASTER_VOLUME = 0.2;
+let bgmSource = null;
+let bgmGain = null;
 
 function playBGM(name, volume = 0.2, loop = true) {
 
@@ -4566,9 +4582,49 @@ function playBGM(name, volume = 0.2, loop = true) {
 
     currentBGM = new Audio(`bgm/${bgmFiles[name]}`);
     currentBGMName = name;
-
-    currentBGM.volume = volume * 0.6;
     currentBGM.loop = loop;
+
+    currentBGM.volume = volume;
+
+    if (voiceAudioContext) {
+
+        bgmSource =
+            voiceAudioContext.createMediaElementSource(currentBGM);
+
+        bgmGain = voiceAudioContext.createGain();
+
+        bgmGain.gain.value = BGM_MASTER_VOLUME;
+
+        bgmSource.connect(bgmGain);
+        bgmGain.connect(voiceAudioContext.destination);
+
+        // iOS에서도 음량 조절이 적용되도록 처리
+        const audio = currentBGM;
+        const gain = bgmGain;
+
+        let logicalVolume = volume;
+
+        audio.volume = 1;
+
+        Object.defineProperty(audio, "volume", {
+            configurable: true,
+
+            get() {
+                return logicalVolume;
+            },
+
+            set(value) {
+                logicalVolume = Math.max(0, Math.min(1, value));
+                gain.gain.value =
+                    logicalVolume * BGM_MASTER_VOLUME;
+            }
+        });
+
+        audio.volume = volume;
+
+    } else {
+        currentBGM.volume = volume * BGM_MASTER_VOLUME;
+    }
 
     currentBGM.play().catch(error => {
         console.warn("BGM 재생 실패:", name, error);
@@ -4581,6 +4637,12 @@ function stopBGM() {
         currentBGM.pause();
         currentBGM.currentTime = 0;
     }
+
+    if (bgmSource) bgmSource.disconnect();
+    if (bgmGain) bgmGain.disconnect();
+
+    bgmSource = null;
+    bgmGain = null;
 
     currentBGM = null;
     currentBGMName = "";
@@ -4612,20 +4674,36 @@ const sfxSettings = {
     "thud.mp3":    { start: 0.01, end: 1.85 }
 };
 
+// TODO FIX: 효과음 사전 디코딩
 const sfxCache = {};
 
-// 효과음 미리 불러오기
-Object.keys(sfxSettings).forEach(filename => {
+async function preloadSFX() {
 
-    const sound = new Audio(`sfx/${filename}`);
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
 
-    sound.preload = "auto";
-    sound.load();
+    if (!voiceAudioContext) {
+        voiceAudioContext = new AudioContextClass();
+    }
 
-    sfxCache[filename] = sound;
-});
+    await Promise.all(
+        Object.keys(sfxSettings).map(async filename => {
 
-// 효과음 재생
+            const response = await fetch(`sfx/${filename}`);
+
+            if (!response.ok) {
+                throw new Error(filename);
+            }
+
+            const data = await response.arrayBuffer();
+
+            sfxCache[filename] =
+                await voiceAudioContext.decodeAudioData(data);
+        })
+    );
+}
+
+// SFX: 효과음 즉시 재생
 function playSFX(
     filename,
     volume = 0.5,
@@ -4633,84 +4711,75 @@ function playSFX(
     outside = false
 ) {
 
-    if (!sfxCache[filename]) {
-        sfxCache[filename] =
-            new Audio(`sfx/${filename}`);
-    }
+    const buffer = sfxCache[filename];
 
-    const sound = sfxCache[filename].cloneNode();
+    if (!buffer || !voiceAudioContext) return;
+
+    const ctx = voiceAudioContext;
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+
+    source.buffer = buffer;
+    source.playbackRate.value = rate;
 
     const settings = sfxSettings[filename] || {
         start: 0,
-        end: Infinity
+        end: buffer.duration
     };
-// SFX: 문 충돌음 전체 음량 보정
-if (filename === "slam.mp3") {
-    volume *= 0.35;
-}
-    sound.volume = volume;
-    sound.playbackRate = rate;
-    sound.currentTime = settings.start;
 
-    // 집 밖에서 들리는 효과음
-    if (outside) {
-
-        sound.volume = volume * 0.65;
-
-        if (voiceAudioContext &&
-            voiceAudioContext.state === "running") {
-
-            const source =
-                voiceAudioContext.createMediaElementSource(sound);
-
-            const filter =
-                voiceAudioContext.createBiquadFilter();
-
-            filter.type = "lowpass";
-            filter.frequency.value = 1100;
-
-            source.connect(filter);
-            filter.connect(voiceAudioContext.destination);
-
-            sound.addEventListener("ended", () => {
-                source.disconnect();
-                filter.disconnect();
-            }, { once: true });
-        }
+    if (filename === "slam.mp3") {
+        volume *= 0.35;
     }
 
-    const originalVolume = sound.volume;
-    const fadeDuration = 0.08;
+    if (outside) volume *= 0.65;
 
-    // 잔향 제거 및 페이드아웃
-    const fadeTimer = setInterval(() => {
+    const end = Math.min(settings.end, buffer.duration);
+    const duration = (end - settings.start) / rate;
 
-        if (sound.ended) {
-            clearInterval(fadeTimer);
-            return;
-        }
+    if (duration <= 0) return;
 
-        const remaining =
-            settings.end - sound.currentTime;
+    const now = ctx.currentTime;
 
-        if (remaining <= 0) {
+    gain.gain.setValueAtTime(volume, now);
 
-            sound.pause();
-            clearInterval(fadeTimer);
+    gain.gain.setValueAtTime(
+        volume,
+        now + Math.max(0, duration - 0.08)
+    );
 
-        } else if (remaining < fadeDuration) {
+    gain.gain.linearRampToValueAtTime(
+        0,
+        now + duration
+    );
 
-            sound.volume =
-                originalVolume *
-                (remaining / fadeDuration);
-        }
+    source.connect(gain);
 
-    }, 10);
+    let filter = null;
 
-    sound.play().catch(error => {
-        clearInterval(fadeTimer);
-        console.warn(error);
-    });
+    if (outside) {
+
+        filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 1100;
+
+        gain.connect(filter);
+        filter.connect(ctx.destination);
+
+    } else {
+        gain.connect(ctx.destination);
+    }
+
+    source.onended = () => {
+        source.disconnect();
+        gain.disconnect();
+        if (filter) filter.disconnect();
+    };
+
+    source.start(
+        now,
+        settings.start,
+        end - settings.start
+    );
 }
 
 // BGM: 타이틀 화면 첫 클릭
@@ -4718,6 +4787,10 @@ if (filename === "slam.mp3") {
 const introScreen = document.getElementById("introScreen");
 
 introScreen.addEventListener("click", event => {
+
+        if (!gameResourcesReady) return;
+
+    if (introScreen.classList.contains("introFadeOut")) return;
 
     event.stopPropagation();
 
@@ -4731,7 +4804,8 @@ introScreen.addEventListener("click", event => {
         introScreen.remove();
     }, 1200);
 
-}, { once: true });
+});
+
 // SFX: 동전 획득 효과음
 // SFX: 금속성 동전 획득 효과음
 function playCoinSound() {
@@ -5327,49 +5401,108 @@ updateMobileGameSize();
 // TODO FIX: 모바일 이미지 로딩 지연 방지
 // ====================================
 
+// TODO FIX: 게임 리소스 사전 로딩
+
+let gameResourcesReady = false;
+
 const gameImageFiles = [
-    // 배경
-    "bg_palace.png",
-    "bg_village.png",
-    "bg_home.png",
-    "bg_castle.png",
-
-    // 용사 스프라이트
-    "hero1_sprite.png",
-    "hero2_sprite.png",
-    "hero3_sprite.png",
-    "hero4_sprite.png",
-    "hero5_sprite.png",
-    "hero6_sprite.png",
-    "hero7_sprite.png",
-    "hero8_sprite_aligned.png",
-
-    // 용사 일러스트
-    "hero1.png",
-    "hero2_normal.png",
-    "hero2_excited.png",
-    "hero3.png",
-    "hero3_pose.png",
-    "hero4.png",
-    "hero5.png",
-    "hero6.png",
-    "hero7.png",
-    "hero8.png",
-
-    // NPC 및 가구
-    "npc_sprite_aligned.png",
-    "npc_sleep.png",
-    "furniture1.png",
-    "furniture2.png",
-    "kitchen.png",
-    "table.png",
-    "chest_sprite.png"
+    "bg_castle",
+    "bg_home",
+    "bg_palace",
+    "bg_village",
+    "chest_sprite",
+    "furniture1",
+    "furniture2",
+    "hero1",
+    "hero1_pose",
+    "hero1_sprite",
+    "hero2",
+    "hero2_excited",
+    "hero2_normal",
+    "hero2_sprite",
+    "hero3",
+    "hero3_pose",
+    "hero3_sprite",
+    "hero4",
+    "hero4_pose",
+    "hero4_sprite",
+    "hero5",
+    "hero5_pose",
+    "hero5_sprite",
+    "hero6",
+    "hero6_sprite",
+    "hero7",
+    "hero7_sprite",
+    "hero8",
+    "hero8_pose",
+    "hero8_sprite",
+    "hero8_sprite_aligned",
+    "king_sprite",
+    "kitchen",
+    "npc_sleep",
+    "npc_sprite",
+    "npc_sprite_aligned",
+    "table"
 ];
 
 const preloadedGameImages = [];
 
-gameImageFiles.forEach(file => {
-    const image = new Image();
-    image.src = "images/" + file;
-    preloadedGameImages.push(image);
-});
+async function loadGameResources() {
+
+    const bar = document.getElementById("loadingBar");
+    const text = document.getElementById("loadingText");
+
+    let completed = 0;
+    const total = gameImageFiles.length + 1;
+
+    function updateProgress() {
+
+        completed++;
+
+        const percent =
+            Math.floor(completed / total * 100);
+
+        bar.style.width = percent + "%";
+
+        text.textContent =
+            `게임 리소스 불러오는 중... ${percent}%`;
+    }
+
+    try {
+
+        await Promise.all([
+
+            ...gameImageFiles.map(async filename => {
+
+                const image = new Image();
+
+                image.src = `images/${filename}.webp`;
+
+                preloadedGameImages.push(image);
+
+                await image.decode();
+
+                updateProgress();
+            }),
+
+            preloadSFX().then(updateProgress)
+
+        ]);
+
+        gameResourcesReady = true;
+
+        bar.style.width = "100%";
+
+        text.textContent =
+            "아무 곳이나 클릭 또는 터치하세요.";
+
+    } catch (error) {
+
+        console.error("리소스 로딩 실패:", error);
+
+        text.textContent =
+            "로딩 실패. 화면을 새로고침해주세요.";
+    }
+}
+
+loadGameResources();
