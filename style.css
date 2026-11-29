@@ -1,0 +1,2083 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Malgun Gothic", sans-serif;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: black;
+}
+
+#titleScreen {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("images/bg_village.png") center / cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    color: white;
+    font-size: 100px;
+    letter-spacing: 12px;
+    text-shadow: 5px 5px 0 black;
+    margin: 0 0 60px;
+}
+
+button {
+    padding: 15px 50px;
+    font-size: 25px;
+    color: white;
+    background: #222;
+    border: 3px solid white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+#gameScreen, #map {
+    position: absolute;
+    inset: 0;
+}
+
+#map {
+    background: url("images/bg_palace.png")
+                center / 100% 100% no-repeat;
+}
+
+.hidden {
+    display: none !important;
+}
+#hero {
+    position: absolute;
+    left: 50%;
+    top: 110%;
+
+    width: 9vh;
+    height: 11vh;
+
+    transform: translate(-50%, -100%);
+
+    background-image: url("images/hero1_sprite.png");
+    background-repeat: no-repeat;
+    background-size: 512% 270%;
+    background-position: 25.7% 100%;
+
+    image-rendering: pixelated;
+}
+
+#dialogueBox {
+    position: absolute;
+    left: 5%;
+    bottom: 4%;
+    width: 90%;
+    min-height: 20%;
+
+    padding: 25px 35px;
+    background: rgba(12, 12, 20, 0.95);
+    border: 4px double white;
+    border-radius: 8px;
+
+    color: white;
+    cursor: pointer;
+    z-index: 60;
+}
+
+#speakerName {
+    font-size: 25px;
+    font-weight: bold;
+    color: #f5d48a;
+    margin-bottom: 15px;
+}
+
+#dialogueText {
+    font-size: 25px;
+    line-height: 1.6;
+}
+
+#nextIndicator {
+    position: absolute;
+    right: 25px;
+    bottom: 15px;
+    animation: blink 0.8s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: 0.2; }
+}
+
+#fadeOverlay {
+    position: absolute;
+    inset: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s;
+    z-index: 100;
+}
+@keyframes heroBounce {
+    0%, 100% {
+        transform: translate(-50%, -100%);
+    }
+
+    40% {
+        transform: translate(-50%, -100%)
+                   translateY(-12px);
+    }
+
+    75% {
+        transform: translate(-50%, -100%)
+                   translateY(2px);
+    }
+}
+
+.heroBounce {
+    animation: heroBounce 0.3s ease-out;
+}
+#kingBubble {
+    position: absolute;
+    left: 50%;
+    top: 16%;
+
+    transform: translate(-50%, -100%);
+
+    background: white;
+    color: black;
+    border: 2px solid #222;
+    border-radius: 12px;
+    padding: 2px 12px;
+
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+    pointer-events: none;
+}
+
+@keyframes bubbleBounce {
+    0% {
+        transform: translate(-50%, -100%) scale(0.5);
+    }
+
+    40% {
+        transform: translate(-50%, -100%)
+                   translateY(-10px) scale(1.1);
+    }
+
+    100% {
+        transform: translate(-50%, -100%) scale(1);
+    }
+}
+
+.bubbleBounce {
+    animation: bubbleBounce 0.3s ease-out;
+}
+#hero.villageHero {
+    width: 7vh;
+    height: 8.75vh;
+}
+#hero.homeHero {
+    width: 19vh;
+    height: 23vh;
+}
+@keyframes heroDoubleBounce {
+    0%, 50%, 100% {
+        translate: 0 0;
+    }
+
+    25%, 75% {
+        translate: 0 -12px;
+    }
+}
+
+.heroDoubleBounce {
+    animation: heroDoubleBounce 0.6s ease-in-out;
+}
+#homeObjects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.furniture {
+    position: absolute;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    transform: translate(-50%, -100%);
+}
+
+#bed {
+    left: 14%;
+    top: 65%;
+    width: 29vh;
+    height: 42vh;
+    background-image: url("images/furniture2.png");
+    background-size: 320% 115%;
+    background-position: 19% 55%;
+}
+
+#bookshelf {
+    left: 27%;
+    top: 43%;
+    width: 23vh;
+    height: 31vh;
+    background-image: url("images/furniture1.png");
+    background-size: 390% 145%;
+    background-position: 34% 55%;
+}
+
+#plant {
+    left: 36%;
+    top: 43%;
+    width: 15vh;
+    height: 18vh;
+
+    background-image: url("images/furniture1.png");
+    background-size: 480% 200%;
+    background-position: 66.5% 66%;
+}
+
+#fridge {
+    left: 68%;
+    top: 45%;
+    width: 22vh;
+    height: 31vh;
+    background-image: url("images/furniture2.png");
+    background-size: 350% 118%;
+    background-position: 81% 50%;
+}
+
+#kitchen {
+    left: 82%;
+    top: 46%;
+    width: 57vh;
+    height: 33vh;
+    background-image: url("images/kitchen.png");
+    background-size: contain;
+    background-position: center;
+}
+
+#chair {
+    left: 74%;
+    top: 59%;
+    width: 14vh;
+    height: 23vh;
+    background-image: url("images/furniture1.png");
+    background-size: 580% 170%;
+    background-position: 7% 65%;
+}
+
+#table {
+    left: 74%;
+    top: 86%;
+    width: 60vh;
+    height: 45vh;
+    background-image: url("images/table.png");
+    background-size: contain;
+    background-position: center;
+}
+
+#petBowl {
+    left: 88%;
+    top: 85%;
+    width: 16vh;
+    height: 12vh;
+
+    background-image: url("images/furniture1.png");
+    background-size: 450% 296%;
+    background-position: 96% 81%;
+}
+
+#chest {
+    left: 15%;
+    top: 87%;
+    width: 21vh;
+    height: 23vh;
+    background-image: url("images/chest_sprite.png");
+    background-size: 300% 140%;
+    background-position: 18% 65%;
+}
+
+#npc {
+left: 55%;
+top: 59%;
+height: 23vh;
+width: 17.52381vh;
+background-image: url("images/npc_sprite_aligned.png");
+background-size: 300% 300%;
+background-position: 0% 0%;
+}
+
+.npcName {
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    transform: translate(-50%, -100%);
+
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffdf54;
+    padding: 4px 12px;
+    border-radius: 4px;
+
+    font-size: 2.2vh;
+    font-weight: bold;
+    white-space: nowrap;
+
+    animation: npcNameFloat 1.2s ease-in-out infinite;
+}
+
+@keyframes npcNameFloat {
+    0%, 100% {
+        transform: translate(-50%, -100%);
+    }
+
+    50% {
+        transform: translate(-50%, -100%)
+                   translateY(-1.5vh);
+    }
+}
+.heroName {
+    position: absolute;
+    left: 50%;
+    top: -8%;
+    translate: -50% -100%;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    padding: 2cqw 5cqw;
+    border-radius: 3px;
+
+    font-size: 16cqw;
+    font-weight: bold;
+    white-space: nowrap;
+    pointer-events: none;
+
+    transform-origin: center;
+    animation: heroNameFloat 1.2s ease-in-out infinite;
+}
+
+@keyframes heroNameFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-1.5vh);
+    }
+}
+#hero {
+    z-index: 2;
+    container-type: inline-size;
+}
+#homeObjects.hidden {
+    display: none !important;
+}
+#choiceScreen {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+
+    animation: choiceFadeIn 0.5s ease;
+}
+
+#choiceScreen.hidden {
+    display: none;
+}
+
+#choiceHeroArea {
+    position: relative;
+    width: 38%;
+    height: 80%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    animation: choiceHeroEnter 0.6s ease-out;
+}
+
+#choiceHeroFrame {
+    position: relative;
+    width: 100%;
+    height: 85%;
+    overflow: hidden;
+}
+
+#choiceHeroImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+#choiceHeroName {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 6px 18px;
+    border-radius: 4px;
+
+    font-size: 2.5vh;
+    font-weight: bold;
+
+    animation: heroNameFloat 1.2s ease-in-out infinite;
+}
+
+#choicePanel {
+    width: 45%;
+}
+
+#choiceQuestion {
+    position: relative;
+
+    color: white;
+    font-size: 4vh;
+    font-weight: bold;
+    line-height: 1.5;
+
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #d9bd70;
+    border-radius: 10px;
+
+    padding: 3vh;
+    margin-bottom: 5vh;
+    white-space: pre-line;
+}
+
+#choiceQuestion::before {
+    content: "용사";
+    position: absolute;
+    top: -1.8vh;
+    left: 2vh;
+
+    background: #252525;
+    color: #ffdf54;
+
+    padding: 0.3vh 1.5vh;
+    font-size: 2.5vh;
+    border-radius: 4px;
+}
+
+#choiceButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vh;
+}
+
+#choiceButtons::before {
+    content: "대답을 선택하세요.";
+    color: #cccccc;
+    font-size: 2vh;
+    margin-bottom: 0.5vh;
+}
+
+.choiceButton {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+
+    border: 2px solid #aaaaaa;
+    border-radius: 5px;
+
+    padding: 2vh;
+    font-family: inherit;
+    font-size: 2.5vh;
+    text-align: left;
+
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.choiceButton:hover {
+    border-color: #ffdf54;
+    color: #ffdf54;
+    background: #29251b;
+    transform: translateX(6px);
+}
+
+@keyframes choiceFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes choiceHeroEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+#nextDayText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: white;
+    font-size: 5vh;
+    font-weight: bold;
+    letter-spacing: 0.5vh;
+
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    white-space: nowrap;
+    white-space: pre-line;
+    text-align: center;
+    line-height: 1.6;
+}
+#heroBubble {
+    position: absolute;
+    left: 50%;
+    bottom: 145%;
+    translate: -50% 0;
+transform-origin: center;
+
+    background: white;
+    color: #222222;
+    border: 2px solid #333333;
+    border-radius: 10px;
+
+    padding: 1vh 2vh;
+    font-size: 2.5vh;
+    font-weight: bold;
+    white-space: nowrap;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+#heroBubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border: 8px solid transparent;
+    border-top-color: white;
+}
+
+#heroBubble.hidden {
+    display: none;
+}
+.furniture.damaged {
+    transform: translate(-50%, -100%) rotate(20deg);
+    transition: transform 0.2s ease;
+}
+
+#bed.damaged {
+    transform: translate(-50%, -100%) rotate(-15deg);
+}
+
+#plant.damaged {
+    transform: translate(-50%, -100%) rotate(85deg);
+}
+
+#table.damaged {
+    transform: translate(-50%, -100%) rotate(-12deg);
+}
+/* 3일차 점프충 무한 점프 */
+@keyframes heroJumpLoop {
+    0%, 100% {
+        translate: 0 0;
+        scale: 1.12 0.88;
+    }
+
+    15% {
+        translate: 0 -2vh;
+        scale: 0.90 1.12;
+    }
+
+    45% {
+        translate: 0 -7vh;
+        scale: 1 1;
+    }
+
+    75% {
+        translate: 0 -3vh;
+        scale: 0.95 1.05;
+    }
+}
+
+#hero.heroJumpLoop {
+    animation: heroJumpLoop 0.34s linear infinite;
+    transform-origin: center bottom;
+}
+
+#hero.heroJumpLoop {
+    animation: heroJumpLoop 0.45s ease-in-out infinite;
+}
+
+/* 선택지 화면 일러스트 점프 */
+@keyframes portraitJump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2vh);
+    }
+}
+
+#choiceHeroImage.portraitJump {
+    animation: portraitJump 0.45s ease-in-out infinite;
+}
+/* 가구 충돌 화면 흔들림 */
+@keyframes impactShake {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    20% {
+        transform: translate(-9px, 5px);
+    }
+
+    40% {
+        transform: translate(9px, -5px);
+    }
+
+    60% {
+        transform: translate(-6px, 4px);
+    }
+
+    80% {
+        transform: translate(4px, -2px);
+    }
+}
+
+#map.impactShake {
+    animation: impactShake 0.22s ease-out;
+}
+/* 개발자 테스트 메뉴 */
+#debugMenu {
+    position: absolute;
+    right: 2vw;
+    bottom: 2vh;
+    z-index: 999;
+    width: 230px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #888;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+}
+
+#debugMenu p {
+    margin: 0 0 12px;
+    color: #ffdf54;
+    font-weight: bold;
+}
+
+#debugMenu button {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    background: #333;
+    border: 1px solid #777;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+}
+
+#debugMenu button:hover:not(:disabled) {
+    background: #555;
+}
+
+#debugMenu button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+/* 도전과제 달성 팝업 */
+.achievementPopup {
+    position: absolute;
+    top: 4vh;
+    right: 3vw;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+    padding: 1.5vh 1.5vw;
+    min-width: 22vw;
+    background: rgba(15, 15, 15, 0.95);
+    border: 2px solid #d4af37;
+    border-radius: 6px;
+    color: white;
+    box-shadow: 0 0 15px #0008;
+    animation: achievementEnter 0.35s ease-out;
+}
+
+.achievementIcon {
+    font-size: 4vh;
+}
+
+.achievementTitle {
+    color: #ffdf70;
+    font-size: 1.8vh;
+    margin-bottom: 0.5vh;
+}
+
+.achievementName {
+    font-size: 2.5vh;
+    font-weight: bold;
+}
+
+@keyframes achievementEnter {
+    from {
+        opacity: 0;
+        transform: translateX(110%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.achievementDescription {
+    font-size: 1.8vh;
+    color: #cccccc;
+    margin-top: 0.8vh;
+}
+/* 5일차 인벤토리 경고창 */
+.inventoryWarning {
+    position: absolute;
+    bottom: 145%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(65, 0, 0, 0.95);
+    border: 2px solid #ff4444;
+    color: #ff7777;
+    padding: 8px 12px;
+    font-size: 1.8vh;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+    animation: inventoryWarningPulse 3s infinite;
+}
+
+/* 바닥에 떨어진 잡템 */
+.lootLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.droppedLoot {
+    position: absolute;
+    font-size: 4vh;
+    text-align: center;
+    filter: drop-shadow(2px 3px 2px #0006);
+}
+
+.lootLabel {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 1.4vh;
+    white-space: nowrap;
+}
+@keyframes inventoryWarningPulse {
+    0%, 65% {
+        opacity: 1;
+    }
+
+    75%, 90% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+/* 5일차 용사와 NPC가 잡템보다 앞에 표시되도록 설정 */
+#hero.aboveLoot {
+    z-index: 11;
+}
+
+#npc.aboveLoot {
+    z-index: 11;
+}
+/* 무거운 발걸음 화면 흔들림 */
+@keyframes heavyStepShake {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    25% {
+        translate: 0 3px;
+    }
+
+    50% {
+        translate: 0 -2px;
+    }
+
+    75% {
+        translate: 0 1px;
+    }
+}
+
+#map.heavyStepShake {
+    animation: heavyStepShake 0.15s ease-out;
+}
+/* 무거운 가방 때문에 왼쪽으로 휘청 */
+@keyframes heavyLeanLeft {
+    0%, 100% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+
+    35% {
+        translate: -5px -2px;
+        rotate: -1.5deg;
+    }
+
+    65% {
+        translate: 3px 0;
+        rotate: 0.5deg;
+    }
+
+    85% {
+        translate: -1px 0;
+        rotate: 0deg;
+    }
+}
+
+@keyframes heavyLeanRight {
+    0%, 100% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+
+    35% {
+        translate: 5px -2px;
+        rotate: 1.5deg;
+    }
+
+    65% {
+        translate: -3px 0;
+        rotate: -0.5deg;
+    }
+
+    85% {
+        translate: 1px 0;
+        rotate: 0deg;
+    }
+}
+
+#hero[style*="hero5_sprite.png"].heavyLeanLeft {
+    animation: heavyLeanLeft 0.85s ease-in-out;
+    transform-origin: center bottom;
+}
+
+#hero[style*="hero5_sprite.png"].heavyLeanRight {
+    animation: heavyLeanRight 0.85s ease-in-out;
+    transform-origin: center bottom;
+}
+/* ====================================
+   6일차 스피드러너
+==================================== */
+
+#speedrunTimer {
+    position: absolute;
+    top: 2vh;
+    right: 2vh;
+    width: 29vh;
+    padding: 1.5vh;
+
+    background: rgba(15, 15, 15, 0.94);
+    border: 2px solid #777;
+    border-radius: 5px;
+
+    color: white;
+    font-family: monospace;
+    font-size: 1.8vh;
+
+    z-index: 999;
+    pointer-events: none;
+}
+
+.speedrunTitle {
+    font-weight: bold;
+    font-size: 2vh;
+}
+
+#speedrunClock {
+    font-size: 3.8vh;
+    font-weight: bold;
+    margin: 1vh 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.speedrunSplit {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8vh 0.5vh;
+    border-top: 1px solid #555;
+}
+
+.speedrunGreen {
+    color: #65ff85;
+}
+
+.speedrunActive {
+    background: #354b66;
+}
+
+#speedrunRecord {
+    color: #65ff85;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.6;
+    margin-top: 1vh;
+}
+
+/* 6일차 일러스트 즉시 등장 */
+#choiceScreen.speedrunChoice,
+#choiceScreen.speedrunChoice #choiceHeroArea,
+#choiceScreen.speedrunChoice #choiceHeroFrame,
+#choiceScreen.speedrunChoice #choiceHeroImage {
+    animation: none !important;
+}
+
+/* 선택 직후 용사 일러스트가 튀어나감 */
+@keyframes speedrunPortraitExit {
+    from {
+        translate: 0 0;
+        opacity: 1;
+    }
+
+    to {
+        translate: 60vw 0;
+        opacity: 0;
+    }
+}
+
+#choiceHeroImage.speedrunExit {
+    animation: speedrunPortraitExit 0.15s linear forwards !important;
+}
+
+/* 초고속 이동 잔상 */
+.speedrunTrail {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    animation: speedrunTrailFade 0.22s linear forwards;
+}
+
+@keyframes speedrunTrailFade {
+    from { opacity: 0.4; }
+    to { opacity: 0; }
+}
+
+/* 순간적인 아이템 획득 표시 */
+.speedrunPickup {
+    position: absolute;
+    color: #ffdf54;
+    font-size: 3vh;
+    font-weight: bold;
+    text-shadow: 2px 2px #222;
+    pointer-events: none;
+    z-index: 15;
+    animation: speedrunPickupFloat 0.6s ease-out forwards;
+}
+
+@keyframes speedrunPickupFloat {
+    from {
+        translate: -50% 0;
+        opacity: 1;
+    }
+
+    to {
+        translate: -50% -6vh;
+        opacity: 0;
+    }
+}
+/* 7일차 대화 반복충 점프 */
+@keyframes repeatGreetingJump {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    45% {
+        translate: 0 -2.5vh;
+    }
+}
+
+#hero.repeatGreetingJump {
+    animation: repeatGreetingJump 0.35s ease-in-out;
+}
+
+/* 7일차 실내 조명 변화 */
+#day7Lighting {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+#day7Lighting::before,
+#day7Lighting::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+    transition: opacity 3s linear;
+    will-change: opacity;
+}
+
+/* 노을 조명 */
+#day7Lighting::before {
+    background: rgba(35, 15, 5, 0.32);
+}
+
+/* 밤 조명 */
+#day7Lighting::after {
+    background: rgba(5, 10, 30, 0.65);
+}
+
+#day7Lighting.sunset::before {
+    opacity: 1;
+}
+
+#day7Lighting.night::after {
+    opacity: 1;
+}
+
+/* 창문 유리 영역 */
+#day7Sky {
+    position: absolute;
+
+    left: 44.65%;
+    top: 9.35%;
+
+    width: 10.55%;
+    height: 12.2%;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        #e58b62,
+        #ffd0a0
+    );
+
+    opacity: 0;
+    transition:
+        opacity 3s linear,
+        background-color 3s linear;
+
+    /* 창틀을 제외한 유리 네 칸 */
+    /* 창문 유리 네 칸만 표시 */
+mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+
+mask-size:
+    44% 40%,
+    43% 40%,
+    44% 44%,
+    43% 44%;
+
+mask-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom;
+
+mask-repeat: no-repeat;
+}
+
+/* 밤하늘 */
+#day7NightSky {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        #10182f,
+        #35496b
+    );
+
+    opacity: 0;
+    transition: opacity 3s linear;
+}
+
+/* 달 */
+#day7Moon {
+    position: absolute;
+    left: 70%;
+    top: 8%;
+
+    width: 13%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    box-shadow: -0.5vh 0.3vh 0 #fff2c9;
+
+    opacity: 0;
+    transition: opacity 2s linear;
+}
+
+/* 별 */
+.day7Star {
+    position: absolute;
+    width: 0.3vh;
+    height: 0.3vh;
+    background: #e5edff;
+}
+/* 8일차 고인물 무지개 닉네임 */
+#heroName.veteranName,
+#choiceHeroName.veteranName {
+    color: white;
+
+    background: linear-gradient(
+        100deg,
+        #ff0080,
+        #6633ff,
+        #00bfff,
+        #00b84a,
+        #ffbf00,
+        #ff0080
+    );
+
+    background-size: 300% 100%;
+
+    border: 2px solid #ffe27a;
+    border-radius: 5px;
+
+    font-weight: 1000;
+
+    text-shadow:
+        1px 2px 2px #000,
+        0 0 6px white;
+
+    box-shadow:
+        0 0 8px #ffcf40,
+        0 0 15px #ff48d5;
+
+    animation:
+        heroNameFloat 1.2s ease-in-out infinite,
+        veteranRainbow 1.5s linear infinite;
+}
+
+.veteranName::before,
+.veteranName::after {
+    content: "✦";
+    color: #fff3a0;
+    margin: 0 0.5vh;
+    animation: veteranSpark 0.4s alternate infinite;
+}
+
+@keyframes veteranRainbow {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 300% 50%;
+    }
+}
+
+@keyframes veteranSpark {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.3;
+    }
+}
+
+
+/* 고인물 전용 프로필 */
+#veteranProfile {
+    position: absolute;
+    top: 2vh;
+    left: 2vw;
+
+    width: 23vh;
+    padding: 1.5vh;
+
+    background: rgba(15, 12, 20, 0.95);
+    border: 2px solid #d4af37;
+    border-radius: 5px;
+
+    color: white;
+    font-size: 1.7vh;
+
+    z-index: 55;
+    pointer-events: none;
+
+    box-shadow: 0 0 12px #d4af3744;
+}
+
+.veteranLevel {
+    color: #ffdf70;
+    font-size: 3.5vh;
+    font-weight: bold;
+    text-align: center;
+}
+
+.veteranStat {
+    padding: 1vh 0;
+    border-top: 1px solid #66542c;
+}
+
+.veteranStatValue {
+    color: #ffdf70;
+    font-size: 2.5vh;
+    font-weight: bold;
+    margin-top: 0.5vh;
+}
+
+
+/* 버그 발생 중에는 부드러운 이동 차단 */
+.veteranGlitch {
+    transition: none !important;
+}
+/* 8일차 가구 물리 엔진 오류 */
+@keyframes veteranGlitchShake {
+    0%, 100% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+
+    15% {
+        translate: -8px 5px;
+        rotate: -5deg;
+    }
+
+    30% {
+        translate: 10px -7px;
+        rotate: 7deg;
+    }
+
+    45% {
+        translate: -12px -3px;
+        rotate: -8deg;
+    }
+
+    60% {
+        translate: 7px 10px;
+        rotate: 5deg;
+    }
+
+    75% {
+        translate: -5px -10px;
+        rotate: -4deg;
+    }
+
+    90% {
+        translate: 12px 4px;
+        rotate: 8deg;
+    }
+}
+
+.furniture.veteranGlitchShake {
+    animation: veteranGlitchShake 0.13s steps(1) infinite;
+}
+/* 8일차 화면 자체가 고장 나는 연출 */
+@keyframes veteranScreenTilt {
+    0% {
+        rotate: 0deg;
+    }
+
+    20% {
+        rotate: -6deg;
+    }
+
+    40% {
+        rotate: 3deg;
+    }
+
+    60% {
+        rotate: -5deg;
+    }
+
+    80% {
+        rotate: -2deg;
+    }
+
+    100% {
+        rotate: -4deg;
+    }
+}
+
+#gameScreen.veteranScreenTilt {
+    animation: veteranScreenTilt 0.35s steps(1) forwards;
+}
+/* 엔딩 테스트용 디버그 메뉴 */
+#debugMenu {
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+#endingDebug {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #888;
+}
+
+#endingDebug label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 5px 0;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#endingDebugScore {
+    color: #ffdf54;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#endingDebug button {
+    margin-top: 10px;
+    background: #642b85;
+    color: white;
+}
+/* ========================================
+   마왕성 최종 컷신
+======================================== */
+
+#castleHeroLine {
+    position: absolute;
+    left: 50%;
+    bottom: 23%;
+    transform: translateX(-50%);
+    width: 94%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1vh;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.castleHero {
+    width: 19vh;
+    height: 23vh;
+    flex-shrink: 1;
+
+    background-repeat: no-repeat;
+    background-position: 50% 100%;
+    background-size: 512% 270%;
+
+    image-rendering: pixelated;
+
+    /* 검은 실루엣 */
+    filter: brightness(0);
+
+    animation: castleHeroAppear 0.8s ease-out both;
+}
+
+@keyframes castleHeroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(3vh);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 마왕 전용 대화창 */
+#dialogueBox.demonDialogue {
+    background: linear-gradient(
+        135deg,
+        #170b20,
+        #35101e,
+        #170b20
+    );
+
+    border: 5px double #c49a56;
+
+    box-shadow:
+        0 0 20px #750b8055,
+        inset 0 0 20px #00000088;
+
+    color: #fff0ed;
+}
+
+#dialogueBox.demonDialogue #speakerName {
+    color: #efc47a;
+    text-shadow: 0 0 8px #b77a46;
+}
+
+#dialogueBox.demonDialogue #dialogueText {
+    color: #fff0ed;
+}
+
+#dialogueBox.demonDialogue #nextIndicator {
+    color: #efc47a;
+}
+/* 마왕성 고인물 실루엣 크기 확대 */
+.castleHero[style*="hero8_sprite.png"] {
+    scale: 1.25;
+    transform-origin: center bottom;
+}
+/* 해피엔딩 - 잠자는 NPC */
+#sleepingNpc {
+    position: absolute;
+    left: 7.2%;
+    top: 25%;
+    width: 26vh;
+    height: 22vh;
+
+    background: url("images/npc_sleep.png")
+                center / contain no-repeat;
+
+    image-rendering: pixelated;
+    z-index: 12;
+    pointer-events: none;
+}
+
+/* 잠자는 NPC의 Z 효과 */
+.sleepZ {
+    position: absolute;
+    left: 65%;
+    top: 0;
+    color: white;
+    font-size: 3vh;
+    font-weight: bold;
+    text-shadow: 2px 2px #333;
+    animation: sleepFloat 2.4s linear infinite;
+    opacity: 0;
+}
+
+.sleepZ:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.sleepZ:nth-child(3) {
+    animation-delay: 1.6s;
+}
+
+@keyframes sleepFloat {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(5vh, -9vh) scale(1.3);
+    }
+}
+
+/* 최종 엔딩 제목 */
+#endingTitle {
+    position: absolute;
+    inset: 0;
+    background: black;
+    color: white;
+    z-index: 300;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3vh;
+
+    animation: choiceFadeIn 2s ease;
+}
+
+.endingMainTitle {
+    color: #ffdf8a;
+    font-size: 7vh;
+    font-weight: bold;
+    letter-spacing: 0.5vh;
+}
+
+.endingSubtitle {
+    font-size: 4vh;
+}
+
+.endingScore {
+    color: #aaa;
+    font-size: 2.5vh;
+}
+/* 고인물 원본 비율 유지 */
+#hero[style*="hero8_sprite_aligned.png"] {
+    width: 17.52vh;
+}
+/* ====================================
+   배드엔딩 - 마왕 침공
+==================================== */
+
+#invasionWarning {
+    position: absolute;
+    inset: 0;
+    z-index: 150;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(150, 0, 0, 0.35);
+    color: #ff3333;
+    font-size: 5vh;
+    font-weight: bold;
+    text-shadow: 3px 3px 0 black;
+
+    animation: invasionFlash 0.4s infinite;
+    pointer-events: none;
+}
+
+@keyframes invasionFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+#gameScreen.invasionShake {
+    animation: invasionShake 0.15s infinite;
+}
+
+@keyframes invasionShake {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-10px, 6px); }
+    50% { transform: translate(10px, -6px); }
+    75% { transform: translate(-6px, -4px); }
+}
+
+
+/* ====================================
+   마왕성에 끌려온 NPC
+==================================== */
+
+#castleNpc {
+    position: absolute;
+    left: 50%;
+    top: 77%;
+
+    width: 17.52381vh;
+    height: 23vh;
+
+    transform: translate(-50%, -100%);
+
+    background-image: url("images/npc_sprite_aligned.png");
+    background-size: 300% 300%;
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+
+    image-rendering: pixelated;
+    z-index: 10;
+}
+
+
+/* ====================================
+   강제 전직 팝업
+==================================== */
+
+#jobChangeOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 200;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.75);
+}
+
+#jobChangePopup {
+    width: 48vh;
+    padding: 3vh;
+
+    background: linear-gradient(
+        135deg,
+        #21142d,
+        #110d19,
+        #28152e
+    );
+
+    border: 5px double #d4af62;
+    box-shadow: 0 0 35px #d4af6266;
+
+    color: white;
+    text-align: center;
+
+    animation: jobChangeAppear 0.65s ease-out;
+}
+
+@keyframes jobChangeAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.jobChangeHeader {
+    color: #d4af62;
+    font-size: 2vh;
+    letter-spacing: 0.4vh;
+    margin-bottom: 2vh;
+}
+
+.jobChangeTitle {
+    color: #ffdf8a;
+    font-size: 3.5vh;
+    font-weight: bold;
+    margin-bottom: 1vh;
+}
+
+.jobChangeSubtitle {
+    color: #aaa;
+    font-size: 1.8vh;
+    margin-bottom: 2vh;
+}
+
+.jobChangeInfo {
+    border-top: 1px solid #79613b;
+    border-bottom: 1px solid #79613b;
+    padding: 1vh 0;
+    margin-bottom: 2vh;
+}
+
+.jobChangeRow {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8vh 0;
+    font-size: 2vh;
+}
+
+.jobPermanent {
+    color: #ff5555;
+    font-weight: bold;
+}
+
+#jobConfirm,
+#jobReject {
+    display: block;
+    width: 100%;
+    padding: 1.2vh;
+    margin-top: 1vh;
+    font-size: 2vh;
+    font-weight: bold;
+}
+
+#jobConfirm {
+    background: #34283e;
+    color: #ffdf8a;
+    border: 2px solid #d4af62;
+    cursor: pointer;
+}
+
+#jobConfirm:hover {
+    background: #574363;
+}
+
+#jobReject {
+    background: #181818;
+    color: #555;
+    border: 1px solid #444;
+    cursor: not-allowed;
+}
+
+#endingTitle.badEnding .endingMainTitle {
+    color: #e45b5b;
+}
+/* 마왕 침공 - 긴급 시스템 경고 UI */
+
+#invasionWarning {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2vh;
+
+    background: rgba(20, 0, 0, 0.85);
+    color: #ff4141;
+    text-align: center;
+
+    animation: none;
+}
+
+.invasionHeader {
+    font-size: 3.2vh;
+    font-weight: bold;
+    letter-spacing: 0.5vh;
+}
+
+.invasionMain {
+    font-size: 5vh;
+    font-weight: 900;
+    padding: 2.5vh 4vw;
+    border-top: 2px solid #a42c2c;
+    border-bottom: 2px solid #a42c2c;
+    text-shadow: 0 0 18px #ff303066;
+
+    animation: invasionReveal 0.3s 0.7s both;
+}
+
+.invasionSub {
+    font-size: 2.6vh;
+    color: #e69a9a;
+
+    animation: invasionReveal 0.3s 1.2s both;
+}
+
+.invasionFooter {
+    margin-top: 2vh;
+    font-size: 1.7vh;
+    letter-spacing: 0.25vh;
+    color: #b96969;
+
+    animation: invasionReveal 0.3s 1.4s both;
+}
+
+@keyframes invasionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* 침공 경고 - 간헐적 화면 흔들림 */
+#gameScreen.invasionShake {
+    animation: invasionShake 1.5s linear infinite;
+}
+
+@keyframes invasionShake {
+    0%, 10%, 20% {
+        transform: translate(-3px, 2px);
+    }
+
+    5%, 15%, 25% {
+        transform: translate(3px, -2px);
+    }
+
+    30%, 100% {
+        transform: translate(0, 0);
+    }
+}
+/* D-1: 불길한 붉은빛 */
+#nextDayText.dangerDay {
+    color: #ff3030;
+    text-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #990000;
+
+    animation: dangerPulse 1.2s infinite alternate;
+}
+
+/* D-DAY: 강렬한 붉은빛 */
+#nextDayText.finalDay {
+    color: #ff1515;
+    text-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #ff0000,
+        0 0 45px #aa0000;
+
+    animation:
+        dangerPulse 0.5s infinite alternate,
+        dangerShake 0.12s infinite;
+}
+
+/* 붉은빛 맥동 */
+@keyframes dangerPulse {
+    from {
+        filter: brightness(0.7);
+    }
+    to {
+        filter: brightness(1.4);
+    }
+}
+
+/* 미세한 글자 떨림 */
+@keyframes dangerShake {
+    0%, 100% {
+        translate: 0 0;
+    }
+    25% {
+        translate: -1px 1px;
+    }
+    75% {
+        translate: 1px -1px;
+    }
+}
+/* ====================================
+   모바일 화면 대응
+==================================== */
+
+#rotateNotice {
+    display: none;
+}
+
+/* 모바일 터치 조작 */
+@media (pointer: coarse) {
+
+    body {
+        height: 100dvh;
+        overscroll-behavior: none;
+    }
+
+    #game {
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* 모바일 가로 화면 */
+@media (pointer: coarse) and (orientation: landscape) {
+
+    #game {
+        width: min(100vw, 177.7778dvh);
+        height: min(100dvh, 56.25vw);
+    }
+
+    /* 타이틀 */
+    #titleScreen h1 {
+        font-size: 14vh;
+        letter-spacing: 1.5vh;
+        margin-bottom: 7vh;
+    }
+
+    #startButton {
+        font-size: 4vh;
+        padding: 2vh 7vh;
+    }
+
+    /* 대사창 */
+    #dialogueBox {
+        padding: 2vh 4vh;
+        border-width: 3px;
+    }
+
+    #speakerName {
+        font-size: 3.5vh;
+        margin-bottom: 1vh;
+    }
+
+    #dialogueText {
+        font-size: 3.5vh;
+        line-height: 1.5;
+    }
+
+    #nextIndicator {
+        right: 2vh;
+        bottom: 1vh;
+        font-size: 2.5vh;
+    }
+
+    /* 선택지 화면 */
+    #choicePanel {
+        width: 48%;
+        max-height: 96%;
+        overflow-y: auto;
+        touch-action: pan-y;
+    }
+
+    #choiceQuestion {
+        font-size: 3.5vh;
+        padding: 2vh;
+        margin-top: 2vh;
+        margin-bottom: 2vh;
+    }
+
+    #choiceButtons {
+        gap: 1vh;
+    }
+
+    .choiceButton {
+        font-size: 3vh;
+        padding: 1.5vh 2vh;
+        min-height: 9vh;
+    }
+
+    /* 터치 후 호버 상태가 남는 현상 방지 */
+    .choiceButton:hover {
+        transform: none;
+    }
+
+    /* 디버그 메뉴가 화면을 벗어나지 않도록 */
+    #debugMenu {
+        max-height: 90%;
+        overflow-y: auto;
+        touch-action: pan-y;
+    }
+}
+
+/* 모바일 세로 화면 회전 안내 */
+@media (pointer: coarse) and (orientation: portrait) {
+
+    #game {
+        visibility: hidden;
+    }
+
+    #rotateNotice {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        background: #080808;
+        color: white;
+        text-align: center;
+    }
+
+    .rotateIcon {
+        font-size: 80px;
+        color: #ffdf54;
+    }
+
+    #rotateNotice p {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #rotateNotice small {
+        color: #aaaaaa;
+        font-size: 13px;
+    }
+}
+/* ====================================
+   게임 접속 인트로 화면
+==================================== */
+
+#introScreen {
+    position: absolute;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    color: white;
+    text-align: center;
+    cursor: pointer;
+
+    opacity: 1;
+    transition: opacity 1.2s ease;
+    touch-action: manipulation;
+}
+
+.introWelcome {
+    color: #d9bd70;
+    font-size: 2vh;
+    letter-spacing: 0.8vh;
+    margin-bottom: 2vh;
+}
+
+.introTitle {
+    font-size: 13vh;
+    font-weight: bold;
+    letter-spacing: 1.5vh;
+    text-shadow: 4px 4px 0 black;
+}
+
+.introPrompt {
+    font-size: 3vh;
+    margin-top: 6vh;
+    animation: introBlink 1.8s ease-in-out infinite;
+}
+
+.introSoundNotice {
+    position: absolute;
+    bottom: 5%;
+
+    font-size: 2vh;
+    color: #bbbbbb;
+}
+
+@keyframes introBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+#introScreen.introFadeOut {
+    opacity: 0;
+}
+
+/* 인트로 진행 중 기존 타이틀 숨기기 */
+#game:has(#introScreen:not(.introFadeOut)) 
+#titleScreen h1,
+
+#game:has(#introScreen:not(.introFadeOut))
+#startButton {
+    visibility: hidden;
+}
